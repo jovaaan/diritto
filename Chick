@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Società per Azioni — UDA 10</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1714;
+    --cream: #f5f0e8;
+    --parchment: #ede7d5;
+    --gold: #b8963e;
+    --gold-light: #d4af5a;
+    --teal: #2a6b6b;
+    --teal-light: #3a8a8a;
+    --rust: #8b3a2a;
+    --rule: #c8b89a;
+    --sidebar-bg: #2a2520;
+    --sidebar-text: #e8dfc8;
+    --accent: #b8963e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  /* SIDEBAR NAV */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0;
+    width: 260px;
+    height: 100vh;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 2rem 0;
+    border-right: 2px solid var(--gold);
+  }
+
+  .sidebar-header {
+    background: var(--gold);
+    padding: 1.5rem 1.2rem 1.2rem;
+    position: sticky; top: 0;
+  }
+
+  .sidebar-header .uda-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sidebar-bg);
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+  }
+
+  .sidebar-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--sidebar-bg);
+    margin-top: 0.3rem;
+    line-height: 1.3;
+  }
+
+  .sidebar nav { padding: 1rem 0; }
+
+  .nav-section {
+    padding: 0.5rem 1.2rem 0.3rem;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-top: 0.8rem;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 0.45rem 1.2rem 0.45rem 1.6rem;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    font-size: 13.5px;
+    line-height: 1.4;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+    opacity: 0.8;
+  }
+
+  .sidebar a:hover, .sidebar a.active {
+    color: var(--gold-light);
+    border-left-color: var(--gold);
+    background: rgba(184,150,62,0.08);
+    opacity: 1;
+    padding-left: 1.9rem;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    margin-left: 260px;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--sidebar-bg);
+    color: var(--cream);
+    padding: 5rem 5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 39px,
+        rgba(184,150,62,0.07) 39px,
+        rgba(184,150,62,0.07) 40px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 39px,
+        rgba(184,150,62,0.04) 39px,
+        rgba(184,150,62,0.04) 40px
+      );
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero p {
+    max-width: 600px;
+    font-size: 1.1rem;
+    color: rgba(232, 223, 200, 0.75);
+    font-style: italic;
+  }
+
+  .hero-rule {
+    width: 80px;
+    height: 3px;
+    background: var(--gold);
+    margin: 2rem 0;
+  }
+
+  /* CONTENT WRAPPER */
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 4rem 6rem;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 4rem 0 2rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section:last-child { border-bottom: none; }
+
+  .section-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px; height: 36px;
+    background: var(--teal);
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    border-radius: 3px;
+  }
+
+  .section-number.gold { background: var(--gold); }
+  .section-number.rust { background: var(--rust); }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--teal);
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h4 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 1.5rem 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+  }
+
+  p { margin-bottom: 1rem; }
+
+  strong { color: var(--ink); }
+
+  /* LEAD PARAGRAPH */
+  .lead {
+    font-size: 1.15rem;
+    color: #3a3530;
+    border-left: 4px solid var(--gold);
+    padding-left: 1.2rem;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  /* SIDEBAR NOTE (marginal) */
+  .marginal {
+    float: right;
+    width: 200px;
+    margin: 0 0 1rem 2rem;
+    background: var(--parchment);
+    border-left: 3px solid var(--teal);
+    padding: 0.8rem 1rem;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #444;
+    font-style: italic;
+  }
+
+  .marginal strong {
+    display: block;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.3rem;
+  }
+
+  /* LISTS */
+  ul.content-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.8rem 0 1.2rem;
+  }
+
+  ul.content-list li {
+    padding: 0.5rem 0 0.5rem 1.6rem;
+    position: relative;
+    border-bottom: 1px solid rgba(200,184,154,0.4);
+  }
+
+  ul.content-list li:last-child { border-bottom: none; }
+
+  ul.content-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.8rem;
+    top: 0.65rem;
+  }
+
+  ol.numbered-list {
+    padding-left: 1.8rem;
+    margin: 0.8rem 0 1.2rem;
+  }
+
+  ol.numbered-list li {
+    margin-bottom: 0.7rem;
+    padding-left: 0.3rem;
+  }
+
+  /* BOX: EXAMPLE */
+  .box-example {
+    background: #f0ebe0;
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--gold);
+    padding: 1rem 1.2rem;
+    margin: 1.5rem 0;
+    font-size: 0.95rem;
+  }
+
+  .box-example .box-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  /* BOX: LAW */
+  .box-law {
+    background: rgba(42,107,107,0.06);
+    border: 1px solid rgba(42,107,107,0.25);
+    border-left: 4px solid var(--teal);
+    padding: 1rem 1.2rem;
+    margin: 1.5rem 0;
+    font-size: 0.95rem;
+  }
+
+  .box-law .box-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 0.4rem;
+  }
+
+  /* BOX: GLOSSARY */
+  .box-glossary {
+    background: rgba(139,58,42,0.06);
+    border: 1px solid rgba(139,58,42,0.2);
+    border-left: 4px solid var(--rust);
+    padding: 0.8rem 1.1rem;
+    margin: 1.2rem 0;
+    font-size: 0.9rem;
+  }
+
+  .box-glossary .box-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--rust);
+    margin-bottom: 0.3rem;
+  }
+
+  /* TABLE */
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.92rem;
+  }
+
+  .comparison-table th {
+    background: var(--sidebar-bg);
+    color: var(--gold);
+    padding: 0.8rem 1rem;
+    text-align: left;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .comparison-table td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+
+  .comparison-table tr:nth-child(even) td {
+    background: rgba(237,231,213,0.4);
+  }
+
+  /* DIAGRAM */
+  .org-diagram {
+    margin: 2rem 0;
+    text-align: center;
+  }
+
+  .org-diagram .diagram-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+  }
+
+  .diagram-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .org-box {
+    background: var(--sidebar-bg);
+    color: var(--cream);
+    padding: 0.8rem 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 2px solid var(--gold);
+    min-width: 140px;
+    text-align: center;
+    font-family: 'Source Serif 4', serif;
+  }
+
+  .org-box.secondary {
+    background: var(--teal);
+    border-color: var(--teal-light);
+  }
+
+  .org-arrow {
+    display: flex;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 1.5rem;
+    margin: 0.5rem 0;
+  }
+
+  /* TWO COLUMN */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .col-card {
+    background: var(--parchment);
+    border: 1px solid var(--rule);
+    padding: 1.2rem;
+  }
+
+  .col-card h4 {
+    color: var(--teal);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.8rem;
+    margin-top: 0;
+  }
+
+  .col-card ul { list-style: none; padding: 0; }
+  .col-card ul li {
+    padding: 0.3rem 0 0.3rem 1.2rem;
+    position: relative;
+    font-size: 0.9rem;
+  }
+  .col-card ul li::before {
+    content: '–';
+    position: absolute; left: 0;
+    color: var(--gold);
+  }
+
+  /* PHASE STEPS */
+  .phases {
+    display: flex;
+    gap: 0;
+    margin: 1.5rem 0;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+  }
+
+  .phase-step {
+    flex: 1;
+    padding: 1.2rem;
+    background: var(--parchment);
+    text-align: center;
+    position: relative;
+    font-size: 0.88rem;
+  }
+
+  .phase-step:not(:last-child) {
+    border-right: 1px solid var(--rule);
+  }
+
+  .phase-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 1rem;
+    z-index: 1;
+    background: var(--parchment);
+    padding: 0 2px;
+  }
+
+  .phase-step .step-num {
+    display: inline-block;
+    width: 26px; height: 26px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 26px;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .phase-step .step-title {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.85rem;
+    color: var(--teal);
+    font-style: italic;
+  }
+
+  /* CLEARFIX */
+  .clearfix::after { content: ''; display: table; clear: both; }
+
+  /* BACK TO TOP */
+  .back-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--sidebar-bg);
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    padding: 0.5rem 0.9rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+    text-decoration: none;
+    z-index: 200;
+    transition: all 0.2s;
+  }
+
+  .back-top:hover { background: var(--gold); color: var(--sidebar-bg); }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    .sidebar { width: 200px; }
+    .main { margin-left: 200px; }
+    .content { padding: 0 2rem 4rem; }
+    .hero { padding: 3rem 2rem 2.5rem; }
+    .two-col { grid-template-columns: 1fr; }
+    .phases { flex-direction: column; }
+    .phase-step:not(:last-child) { border-right: none; border-bottom: 1px solid var(--rule); }
+    .phase-step:not(:last-child)::after { display: none; }
+    .marginal { float: none; width: 100%; margin: 1rem 0; }
+  }
+
+  @media (max-width: 640px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section { animation: fadeIn 0.5s ease both; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="uda-label">UDA 10 · Diritto Commerciale</div>
+    <h2>Le Società di Capitali — S.p.A.</h2>
+  </div>
+  <nav>
+    <div class="nav-section">Tema 1 · La S.p.A.</div>
+    <a href="#costituzione">La Costituzione</a>
+    <a href="#atto-costitutivo">L'Atto Costitutivo</a>
+    <a href="#nullita">La Nullità della S.p.A.</a>
+    <a href="#patti-parasociali">I Patti Parasociali</a>
+    <a href="#conferimenti">I Conferimenti</a>
+    <a href="#capitale-sociale">Capitale Sociale</a>
+    <a href="#scioglimento">Scioglimento e Liquidazione</a>
+
+    <div class="nav-section">Tema 2 · Azioni e Obbligazioni</div>
+    <a href="#azioni">Le Azioni</a>
+    <a href="#valori-azioni">Valori delle Azioni</a>
+    <a href="#diritti-azionista">Diritti dell'Azionista</a>
+    <a href="#azioni-speciali">Azioni Speciali</a>
+    <a href="#circolazione">Circolazione delle Azioni</a>
+    <a href="#acquisto-proprie">Acquisto di Azioni Proprie</a>
+    <a href="#gruppi">I Gruppi Societari</a>
+    <a href="#obbligazioni">Le Obbligazioni</a>
+
+    <div class="nav-section">Tema 3 · Organi</div>
+    <a href="#organi">Organi della S.p.A.</a>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-label">UDA 10 · Le Società di Capitali</div>
+    <h1>La Società<br>per <em>Azioni</em></h1>
+    <div class="hero-rule"></div>
+    <p>Guida completa alla costituzione, al funzionamento, agli strumenti finanziari e agli organi della S.p.A. secondo il Codice civile italiano.</p>
+  </header>
+
+  <div class="content">
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- TEMA 1 · SEZIONE 2 — LA COSTITUZIONE -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="section" id="costituzione">
+      <div class="section-number">2</div>
+      <h2>La Costituzione</h2>
+
+      <p class="lead">Il procedimento per la costituzione di una società per azioni si articola in tre fasi distinte e consecutive.</p>
+
+      <div class="phases">
+        <div class="phase-step">
+          <div class="step-num">1</div>
+          <span class="step-title">Stipulazione</span>
+          dell'atto costitutivo
+        </div>
+        <div class="phase-step">
+          <div class="step-num">2</div>
+          <span class="step-title">Deposito</span>
+          presso il Registro delle imprese
+        </div>
+        <div class="phase-step">
+          <div class="step-num">3</div>
+          <span class="step-title">Iscrizione</span>
+          nel Registro delle imprese
+        </div>
+      </div>
+
+      <p>Lo stesso procedimento va osservato per apportare <strong>modifiche all'atto costitutivo</strong>, che vanno di norma approvate dall'assemblea degli azionisti, con delibera di cui va redatto verbale a cura di un notaio.</p>
+
+      <h3>Le modalità di stipulazione</h3>
+
+      <p>La costituzione può avvenire secondo due differenti (e alternativi) procedimenti:</p>
+
+      <div class="two-col">
+        <div class="col-card">
+          <h4>Stipulazione Simultanea</h4>
+          <p style="font-size:0.9rem">Si ha quando l'atto costitutivo è contestualmente stipulato dai <em>soci fondatori</em> che provvedono all'integrale sottoscrizione del capitale sociale iniziale.</p>
+        </div>
+        <div class="col-card">
+          <h4>Per Pubblica Sottoscrizione</h4>
+          <p style="font-size:0.9rem">Un procedimento articolato (e poco diffuso), diretto a consentire la raccolta del necessario capitale iniziale tra il pubblico dei risparmiatori, sollecitati sulla base di un programma predisposto dai <em>promotori</em>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- L'ATTO COSTITUTIVO -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="section" id="atto-costitutivo">
+      <div class="section-number gold">§</div>
+      <h2>L'Atto Costitutivo</h2>
+
+      <p class="lead">La società per azioni può essere costituita per <em>contratto</em> o, se ha un unico socio, per <em>atto unilaterale</em> (art. 2328, co. 1, c.c.). In entrambi i casi l'atto costitutivo deve essere redatto in forma di <strong>atto pubblico a pena di nullità</strong>.</p>
+
+      <h3>Contenuto obbligatorio dell'atto costitutivo</h3>
+
+      <p>L'atto costitutivo deve indicare:</p>
+
+      <ul class="content-list">
+        <li>Le <strong>generalità dei soci</strong> (o la denominazione se si tratta di persone non fisiche), nonché il numero delle azioni assegnate a ciascuno di essi</li>
+        <li>La <strong>denominazione sociale</strong> (che può essere anche un nome di fantasia, ma deve contenere l'indicazione di s.p.a.), il Comune ove la società ha la sede e le eventuali sedi secondarie</li>
+        <li>L'<strong>oggetto sociale</strong>, ossia l'attività per il cui svolgimento la società è costituita</li>
+        <li>L'ammontare del <strong>capitale sottoscritto e versato</strong>, comunque non inferiore a 50.000 euro, soglia minima imposta dalla legge a tutela dei creditori</li>
+        <li>Il numero e l'eventuale valore nominale delle azioni, le loro <strong>caratteristiche</strong> (ordinarie, di risparmio ecc.) e le modalità di emissione e circolazione</li>
+        <li>Il valore attribuito ai <strong>crediti e ai beni conferiti in natura</strong></li>
+        <li>I <strong>criteri di riparto degli utili</strong>, ad esempio quello, più diffuso ma non obbligatorio, della proporzionalità rispetto ai conferimenti eseguiti</li>
+        <li>I benefici eventualmente riconosciuti ai <strong>promotori o ai soci fondatori</strong></li>
+        <li>Il sistema di amministrazione adottato, il numero e i poteri degli amministratori, indicando quali tra essi hanno la <strong>rappresentanza della società</strong></li>
+        <li>Il numero dei componenti del <strong>collegio sindacale</strong></li>
+        <li>L'importo globale, almeno approssimato, delle <strong>spese per la costituzione</strong> a carico della società</li>
+        <li>La <strong>durata</strong> della società se a tempo determinato ovvero, se costituita a tempo indeterminato, il periodo non superiore a un anno decorso il quale il socio può recedere</li>
+      </ul>
+
+      <h3>Lo Statuto</h3>
+
+      <p>Si considera parte integrante dell'atto costitutivo e deve essere allo stesso allegato, se redatto con atto separato, lo <strong>statuto</strong>: mentre l'atto costitutivo esprime la volontà dei soci di costituire la società, lo statuto invece è l'atto che racchiude le <em>regole di funzionamento della società costituita</em>.</p>
+
+      <div class="box-law">
+        <div class="box-label">Art. 2328 c.c.</div>
+        In caso di contrasto tra atto costitutivo e statuto, <strong>prevalgono le regole contenute nello statuto</strong> (art. 2328 c.c., ultimo comma).
+      </div>
+
+      <h3>Il deposito e le condizioni di costituzione</h3>
+
+      <p>Stipulato l'atto costitutivo, il notaio deve <strong>depositarlo entro venti giorni</strong> presso l'ufficio del Registro delle imprese, chiedendo contestualmente l'iscrizione della società.</p>
+
+      <p>Al notaio è affidato il compito di controllare la sussistenza di alcune <strong>condizioni necessarie per la costituzione della società per azioni</strong>. In particolare:</p>
+
+      <ul class="content-list">
+        <li>Sia <em>sottoscritto per intero il capitale sociale</em>, i soci dovendo assumere l'obbligo di effettuare i conferimenti a favore della società per un valore complessivo pari al capitale sociale indicato nell'atto costitutivo, comunque non inferiore a 50.000 euro</li>
+        <li>I soci che conferiscono denaro <em>versino presso un istituto di credito almeno il 25% dei loro conferimenti</em> e l'intero capitale sociale in caso di socio unico</li>
+        <li>Sussistano le <em>autorizzazioni</em> e le altre condizioni che le leggi speciali richiedono per la costituzione della società se ha un particolare oggetto (ad esempio l'attività bancaria)</li>
+      </ul>
+
+      <h3>L'iscrizione nel Registro delle imprese e la pubblicità costitutiva</h3>
+
+      <p>Concluso l'atto costitutivo e verificata la sussistenza delle condizioni per la costituzione, è necessario procedere alla sua <strong>iscrizione nel Registro delle imprese</strong>: si tratta di un adempimento necessario perché la società possa dirsi realmente costituita. Solo con l'iscrizione, infatti, la società per azioni <em>viene a esistenza e acquisisce personalità giuridica</em>.</p>
+
+      <p>L'iscrizione è quindi una forma di <strong>pubblicità costitutiva</strong>: diversamente da quanto visto per le società di persone, <strong>non sono ammesse società per azioni irregolari</strong>.</p>
+
+      <div class="box-law">
+        <div class="box-label">Operazioni ante-iscrizione</div>
+        Per le eventuali operazioni sociali compiute prima dell'iscrizione dell'atto costitutivo nel Registro delle imprese, rispondono <strong>illimitatamente e solidalmente verso i terzi</strong> coloro che le hanno poste in essere, nonché i soci che nell'atto costitutivo o con atto separato hanno deciso, autorizzato o consentito il compimento delle operazioni stesse. Prima dell'iscrizione nel Registro, è vietata l'emissione delle azioni.
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- LA NULLITÀ -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="section" id="nullita">
+      <div class="section-number rust">3</div>
+      <h2>La Nullità della Società per Azioni</h2>
+
+      <p class="lead">Dopo l'iscrizione nel Registro delle imprese non vi è un mero contratto tra le parti, ma una società con personalità giuridica. Ciò spiega la <strong>disciplina speciale</strong> per la nullità del contratto sociale (art. 2332 c.c.).</p>
+
+      <h3>Le tre cause tassative di nullità</h3>
+
+      <p>La disciplina è speciale perché prevede che solo <em>tre tassative cause</em> possano comportare la nullità:</p>
+
+      <ul class="content-list">
+        <li>La <strong>mancata stipulazione</strong> dell'atto costitutivo nella forma dell'atto pubblico (ad esempio è nulla una società dove l'atto costitutivo presenta la forma di scrittura privata autenticata)</li>
+        <li>L'<strong>illiceità dell'oggetto sociale</strong> (ad esempio è nulla una società che viene costituita per la commercializzazione di sostanze stupefacenti)</li>
+        <li>La <strong>mancanza nell'atto costitutivo</strong> di ogni indicazione riguardante la denominazione della società, i conferimenti, l'ammontare del capitale sociale o l'oggetto sociale</li>
+      </ul>
+
+      <h3>Gli effetti della nullità</h3>
+
+      <p>La nullità del contratto sociale può essere <em>rilevata d'ufficio dal giudice</em> nel corso di un processo e può essere chiesta da chiunque vi abbia interesse, non quindi dai soli soci. Tuttavia:</p>
+
+      <ul class="content-list">
+        <li>La relativa sentenza <strong>non ha efficacia retroattiva</strong> e produce effetti <em>ex nunc</em></li>
+        <li>Gli atti posti in essere in nome e per conto della società <strong>restano validi</strong></li>
+        <li>I soci non sono liberati dall'obbligo di effettuare i conferimenti fino a quando non sono soddisfatti tutti i creditori sociali</li>
+      </ul>
+
+      <div class="box-glossary">
+        <div class="box-label">Glossario — Ex Nunc</div>
+        Locuzione latina utilizzata come sinonimo di irretroattività, per indicare che un dato atto giuridico produce i suoi effetti solo dal momento in cui viene posto in essere. Si contrappone a <em>ex tunc</em>, che indica invece che un atto giuridico produce effetti retroattivi.
+      </div>
+
+      <h3>Nullità e scioglimento — La sanabilità</h3>
+
+      <p>La nullità comporta inoltre lo <strong>scioglimento della società</strong> stessa: la sentenza che dichiara la nullità nomina i liquidatori (art. 2332, co. 4, c.c.). Gli amministratori o i liquidatori sono tenuti a iscrivere nel Registro delle imprese il dispositivo della sentenza.</p>
+
+      <p>Diversamente da quanto vale per la normale nullità dei contratti, quella del contratto sociale è tuttavia <strong>sanabile</strong>: non può essere dichiarata quando la causa di essa è stata eliminata e di tale eliminazione è stata data pubblicità con iscrizione nel Registro delle imprese (art. 2332, co. 5, c.c.).</p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- I CONFERIMENTI -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="section" id="conferimenti">
+      <div class="section-number">5</div>
+      <h2>I Conferimenti</h2>
+
+      <p class="lead">Con l'atto costitutivo i soci si obbligano a eseguire i <strong>conferimenti</strong> necessari a dotare la società per azioni dei mezzi per lo svolgimento dell'attività di impresa (art. 2342 c.c.). L'insieme dei conferimenti costituisce il <strong>capitale sociale</strong> della società per azioni, che non può essere inferiore a 50.000 euro.</p>
+
+      <p>Diversamente da quello che accade nelle società di persone, nella società per azioni <strong>i conferimenti non possono mai consistere in prestazioni di opera o di servizi</strong>.</p>
+
+      <h3>Tipologie di conferimento</h3>
+
+      <p>I conferimenti nelle società per azioni possono avere a oggetto:</p>
+
+      <ul class="content-list">
+        <li><strong>Denaro</strong> — rappresenta l'ipotesi normale, dal momento che il capitale sociale sottoscritto deve essere versato in denaro se nell'atto costitutivo non è stabilito diversamente. Dai conferimenti in denaro vanno distinti i <em>finanziamenti</em> che alcuni soci possono fare in favore della società, come tali non destinati a formare il capitale sociale</li>
+        <li><strong>Beni in natura</strong> (mobili o immobili) — ai quali si applica la disciplina dettata per i conferimenti di beni in natura nella società semplice</li>
+        <li><strong>Crediti</strong> — ai quali pure si applica la regola che prevede la responsabilità del creditore conferente in caso di inadempimento del debitore ceduto con il conferimento (art. 2255 c.c.)</li>
+      </ul>
+
+      <h3>La stima dei conferimenti in beni o crediti</h3>
+
+      <p>Quando i conferimenti hanno per oggetto beni in natura o crediti è necessario che il relativo valore sia <strong>stimato da un esperto nominato dal Tribunale</strong> (art. 2343 c.c.): in tal modo la legge tutela l'interesse dei creditori della società, esposti al rischio che i beni o i crediti conferiti — destinati quindi a costituire il capitale sociale dal quale i creditori stessi sono garantiti in via esclusiva — possano essere <em>sopravvalutati</em>.</p>
+
+      <div class="box-law">
+        <div class="box-label">Il procedimento di stima</div>
+        L'esperto è tenuto a presentare una <em>stima giurata</em>, che deve essere allegata all'atto costitutivo e <em>controllata</em>, entro sei mesi dalla costituzione della società, dagli amministratori e dai sindaci. Se, a seguito del controllo, emergono dubbi, la stima va sottoposta a <strong>revisione</strong>. Qualora il valore effettivo risulti inferiore di oltre un quinto, la società deve <em>ridurre in proporzione il capitale sociale</em> e <em>annullare le azioni scoperte</em>, cioè le azioni pari alla differenza tra il valore effettivo del capitale sociale e quello nominale.
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- CAPITALE SOCIALE -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="section" id="capitale-sociale">
+      <div class="section-number">6</div>
+      <h2>Le Operazioni sul Capitale Sociale</h2>
+
+      <p>La somma dei conferimenti costituisce il <strong>capitale sociale</strong>. Questo può essere:</p>
+
+      <div class="two-col">
+        <div class="col-card">
+          <h4>Capitale Versato</h4>
+          <p style="font-size:0.9rem">Se i conferimenti sono stati eseguiti.</p>
+        </div>
+        <div class="col-card">
+          <h4>Capitale Sottoscritto</h4>
+          <p style="font-size:0.9rem">Se i soci si sono obbligati a versare i conferimenti, senza avervi ancora provveduto.</p>
+        </div>
+      </div>
+
+      <p>Il capitale sociale va distinto dal <strong>patrimonio</strong>: se quest'ultimo varia in conseguenza delle vicende che interessano la società, <em>il capitale sociale resta invariato</em> nel corso della vita della società, proprio perché indica il valore in denaro dei conferimenti dei soci.</p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- SCIOGLIMENTO E LIQUIDAZIONE -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="section" id="scioglimento">
+      <div class="section-number rust">7</div>
+      <h2>Lo Scioglimento e la Liquidazione</h2>
+
+      <p class="lead">L'articolo 2484 del Codice civile stabilisce che sono <strong>cause di scioglimento</strong> della società per azioni (e le medesime regole si applicano per le altre società di capitali):</p>
+
+      <ol class="numbered-list">
+        <li>Il <em>decorso del termine</em> fissato nell'atto costitutivo, salvo che lo stesso sia stato prorogato con modifica dello stesso atto costitutivo</li>
+        <li>Il conseguimento dell'oggetto sociale o la <em>sopravvenuta impossibilità di conseguirlo</em>, salvo che l'assemblea, preso atto dell'uno o dell'altra, non deliberi le opportune modifiche statutarie</li>
+        <li>L'<em>impossibilità di funzionamento o la continuata inattività dell'assemblea</em></li>
+        <li>La <em>riduzione del capitale al di sotto del minimo legale</em>, a meno che l'assemblea non deliberi l'aumento del medesimo a una cifra non inferiore al suddetto minimo o la trasformazione della società in una tipologia per la quale la legge richiede un capitale minimo più basso</li>
+        <li>La <em>deliberazione dell'assemblea di scioglimento anticipato</em></li>
+        <li>Le <em>altre cause previste dall'atto costitutivo o dallo statuto</em></li>
+        <li>L'apertura della procedura di liquidazione giudiziale e della liquidazione controllata</li>
+        <li>Le <em>altre cause previste dalla legge</em></li>
+      </ol>
+
+      <div class="box-example">
+        <div class="box-label">Esempio</div>
+        Una causa di scioglimento per una società per azioni potrebbe essere il sistematico mancato raggiungimento dei quorum costitutivi o deliberativi, dal momento che questo renderebbe impossibile il funzionamento dell'assemblea e determinerebbe la sua continuata inattività.
+      </div>
+
+      <h3>La procedura di scioglimento</h3>
+
+      <p>Gli amministratori devono senza indugio accertare il verificarsi di una causa di scioglimento e procedere all'iscrizione presso l'ufficio del Registro delle imprese della <strong>dichiarazione</strong> con la quale ne effettuano l'accertamento; in caso di ritardo od omissione, sono personalmente e solidalmente responsabili per i danni subiti dalla società, dai soci, dai creditori sociali e dai terzi (art. 2485 c.c.).</p>
+
+      <h3>Gli effetti dello scioglimento</h3>
+
+      <p>Gli effetti dello scioglimento si determinano alla data dell'iscrizione presso l'ufficio del Registro delle imprese della dichiarazione tramite cui gli amministratori ne accertano la causa o della deliberazione attraverso la quale l'assemblea dispone lo scioglimento anticipato.</p>
+
+      <p>Al verificarsi di una causa di scioglimento, gli amministratori conservano il potere di gestire la società ai soli fini della conservazione dell'integrità e del valore del patrimonio sociale, ma sono altresì obbligati a <em>convocare l'assemblea straordinaria</em> perché assuma le deliberazioni relative alla liquidazione, fissando criteri e modalità da seguire e nominando i liquidatori.</p>
+
+      <h3>La liquidazione</h3>
+
+      <p>Lo scioglimento non comporta l'immediata estinzione della società, ma solo l'apertura del <strong>procedimento di liquidazione</strong>, nel corso del quale si deve provvedere alla conversione in denaro del patrimonio sociale, al pagamento dei creditori sociali e alla ripartizione dell'eventuale attivo residuo tra i soci.</p>
+
+      <p>Nominati i liquidatori, gli amministratori decadono dalla carica e la società entra <em>in stato di liquidazione</em>. I liquidatori hanno il <em>potere di compiere tutti gli atti utili per la liquidazione della società</em> (art. 2489, co. 1, c.c.) e rispondono per i danni derivanti dall'inosservanza dei loro doveri.</p>
+
+      <h3>Il bilancio finale e la cancellazione</h3>
+
+      <p>Compiuta la liquidazione, i liquidatori devono redigere il <strong>bilancio finale di liquidazione</strong>, indicando la parte spettante a ciascuna azione o quota nella divisione dell'attivo, sempre che un attivo residui. In assenza di reclami nei novanta giorni successivi, <em>il bilancio si intende approvato</em>.</p>
+
+      <p>I liquidatori devono quindi chiedere la <strong>cancellazione</strong> della società dal Registro delle imprese, che comporta l'estinzione della società.</p>
+
+      <p>Compiuta la liquidazione, i libri della società devono essere depositati e conservati per <strong>dieci anni</strong> presso l'ufficio del Registro delle imprese.</p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- TEMA 2 — LE AZIONI -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="section" id="azioni">
+      <div class="section-number gold">T2</div>
+      <h2>Tema 2 — Le Azioni, le Obbligazioni e i Gruppi Societari</h2>
+
+      <div class="section" id="valori-azioni" style="padding-top:2rem; border:none">
+        <h3>1.1 Il Valore delle Azioni</h3>
+
+        <p>Il capitale sociale, costituito dall'insieme dei conferimenti dei soci, è suddiviso in <strong>azioni</strong>, ciascuna delle quali costituisce una <em>frazione del capitale sociale</em> e incorpora la <em>posizione dei soci</em>, attribuendo loro una serie di diritti. Sono <strong>indivisibili</strong>, per cui in caso di comproprietà i relativi diritti sono esercitati da un rappresentante comune (art. 2347, co. 1, c.c.).</p>
+
+        <p>Le azioni hanno in primo luogo un <strong>valore nominale</strong>, che è pari al <em>rapporto tra il valore del capitale sociale e il numero delle azioni emesse</em>.</p>
+
+        <div class="box-example">
+          <div class="box-label">Esempio — Valore Nominale</div>
+          La società Beta ha un capitale sociale di 100.000 euro ed emette 10.000 azioni; il valore nominale della singola azione è pari a 10 euro (100.000 : 10.000).
+        </div>
+
+        <p>Il <strong>valore reale</strong> si ha dividendo il patrimonio sociale per il numero delle azioni. Se il capitale nominale è fisso, il patrimonio sociale è invece un'entità variabile e muta nel tempo: il suo valore dipende dall'andamento dell'attività economica ed è accertato contabilmente nel bilancio di esercizio (<strong>valore di bilancio</strong>).</p>
+      </div>
+    </section>
+
+    <!-- DIRITTI AZIONISTA -->
+    <section class="section" id="diritti-azionista">
+      <div class="section-number">§</div>
+      <h2>1.2 I Diritti dell'Azionista Titolare di Azioni Ordinarie</h2>
+
+      <p class="lead">Il Codice civile stabilisce che di regola le azioni sono di uguale valore e conferiscono ai loro possessori uguali diritti (art. 2348, co. 1, c.c.): le azioni sono in questo caso dette <strong>ordinarie</strong>.</p>
+
+      <p>I diritti connessi alla titolarità di azioni si distinguono in <strong>amministrativi</strong>, relativi alle modalità di partecipazione alla vita della società, e <strong>patrimoniali</strong>, di natura economica, come quello agli utili.</p>
+
+      <h3>Il Diritto di Voto</h3>
+
+      <p>Il principale <strong>diritto amministrativo</strong> del titolare di azioni ordinarie è il <strong>diritto al voto</strong>, ossia a concorrere, con la manifestazione della propria volontà, nell'assunzione delle deliberazioni assembleari.</p>
+
+      <p>Nella s.p.a. trova applicazione il <strong>principio plutocratico</strong>, sicché <em>ogni azione attribuisce un voto</em>: il numero dei voti spettanti a ciascun socio è pari quindi al numero di azioni di cui è titolare (art. 2351 c.c.). Si tratta però di una regola alla quale è consentito introdurre deroghe statutarie:</p>
+
+      <ul class="content-list">
+        <li>Il diritto di voto è <em>limitato entro una misura massima</em> (ad esempio del 30%, sicché il socio che abbia il 40% del capitale sociale può votare corrispondentemente alle sole azioni comprese fino al 30%)</li>
+        <li>Il diritto di voto è, al contrario, riconosciuto <em>in modo plurimo</em> (<strong>azioni a voto plurimo</strong>), per un massimo di tre voti in ragione di ciascuna azione</li>
+      </ul>
+
+      <h3>I Diritti di Controllo, Denuncia e Impulso</h3>
+
+      <p>Tra i diritti amministrativi rientrano alcuni poteri riconosciuti al socio in funzione di controllo e denuncia, ovvero di impulso. Al singolo azionista è riconosciuto il diritto di:</p>
+
+      <ul class="content-list">
+        <li>Prendere visione delle relazioni previste dalla legge e del progetto di bilancio prima della sua approvazione, nonché di esaminare il libro dei soci e il libro delle adunanze e delle deliberazioni dell'assemblea (art. 2429 c.c.)</li>
+        <li>Denunciare al collegio sindacale l'esistenza di fatti censurabili relativi alla gestione della società (art. 2408 c.c.). Quando i soci rappresentano un decimo del capitale possono denunciare gravi irregolarità all'autorità giudiziaria (art. 2409 c.c.)</li>
+      </ul>
+
+      <h3>I Diritti Patrimoniali</h3>
+
+      <p>Tra i <strong>diritti patrimoniali</strong> rientrano:</p>
+
+      <ul class="content-list">
+        <li><strong>Il diritto agli utili</strong> — per cui ogni azione attribuisce il diritto a una parte proporzionale degli utili netti realizzati dalla società alla fine di ciascun esercizio e che l'assemblea delibera di ripartire (<strong>il dividendo</strong>), nel rispetto delle previsioni legislative e statutarie che ne destinano una quota ad altri fini (ossia alle riserve, legali o statutarie). La stessa assemblea ordinaria può deliberare di accantonare a riserva una quota degli utili, non distribuendola tra i soci, ad esempio per reinvestire o per rafforzare il patrimonio della società in vista di difficoltà future (<em>riserve facoltative</em>)</li>
+        <li><strong>Il diritto alla quota di liquidazione</strong> — ossia a una parte proporzionale del patrimonio netto che residua in sede di liquidazione, una volta pagati i debiti della società. Il diritto è proporzionale al valore delle azioni del singolo socio</li>
+        <li><strong>Il diritto di opzione</strong> — cioè di essere preferiti ai terzi nella sottoscrizione delle azioni di nuova emissione, se l'aumento del capitale sociale è a pagamento</li>
+      </ul>
+
+      <div class="org-diagram">
+        <div class="diagram-title">Diritti dell'Azionista Ordinario</div>
+        <div class="two-col">
+          <div class="col-card">
+            <h4>Diritti Amministrativi</h4>
+            <ul>
+              <li>Diritto di voto in assemblea</li>
+              <li>Diritti di controllo (es. esaminare il libro dei soci)</li>
+              <li>Diritti di denuncia (es. di fatti censurabili al collegio sindacale)</li>
+              <li>Diritti di impulso (es. convocazione assembleare)</li>
+            </ul>
+          </div>
+          <div class="col-card">
+            <h4>Diritti Patrimoniali</h4>
+            <ul>
+              <li>Diritto agli utili (dividendo)</li>
+              <li>Diritto alla quota di liquidazione</li>
+              <li>Diritto di opzione (in caso di aumento del capitale sociale a pagamento)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AZIONI SPECIALI -->
+    <section class="section" id="azioni-speciali">
+      <div class="section-number gold">1.3</div>
+      <h2>Le Azioni Speciali</h2>
+
+      <p class="lead">La legge ammette che lo statuto possa prevedere categorie di azioni idonee a riconoscere a chi ne è titolare <strong>diritti diversi</strong> da quelli previsti per le azioni ordinarie. Tutte le azioni appartenenti a una medesima categoria devono però conferire uguali diritti.</p>
+
+      <h3>Le principali categorie</h3>
+
+      <ul class="content-list">
+        <li><strong>Azioni privilegiate</strong> — che attribuiscono un diritto a essere preferiti agli azionisti ordinari in sede di ripartizione degli utili o delle quote di liquidazione. Questi vantaggi patrimoniali sono tuttavia di regola compensati da una riduzione dei diritti amministrativi. Così, gli azionisti privilegiati possono votare soltanto nelle assemblee straordinarie, non in quelle ordinarie</li>
+        <li><strong>Azioni di godimento</strong> — assegnate ai soci ai quali sono state rimborsate le azioni al loro valore nominale a seguito di una riduzione reale del capitale (art. 2353 c.c.). Non conferiscono normalmente il diritto di voto nelle assemblee</li>
+        <li><strong>Azioni a favore dei prestatori di lavoro</strong> (art. 2349 c.c.) — la cui emissione può essere deliberata, se prevista dallo statuto, dall'assemblea straordinaria e comporta un aumento gratuito del capitale sociale in misura corrispondente al valore delle azioni</li>
+      </ul>
+    </section>
+
+    <!-- CIRCOLAZIONE -->
+    <section class="section" id="circolazione">
+      <div class="section-number">1.4</div>
+      <h2>La Circolazione delle Azioni</h2>
+
+      <p>Caratteristica del regime della società per azioni è che ciascun socio può cedere la sua qualità di socio, per l'appunto, trasferendo le azioni.</p>
+
+      <p>Il regime di circolazione cambia a seconda che le azioni siano <strong>nominative</strong> o <strong>al portatore</strong>.</p>
+
+      <div class="two-col">
+        <div class="col-card">
+          <h4>Azioni Nominative</h4>
+          <p style="font-size:0.9rem">Circolano alternativamente mediante:</p>
+          <ul>
+            <li><em>Girata piena</em> — dichiarazione autenticata dal notaio o da un agente di cambio, scritta sul titolo e sottoscritta dall'alienante</li>
+            <li><em>Transfert</em> — la doppia annotazione del nome dell'acquirente sulle azioni cedute e sul libro dei soci</li>
+          </ul>
+        </div>
+        <div class="col-card">
+          <h4>Azioni al Portatore</h4>
+          <p style="font-size:0.9rem">Ammesse solo nel caso di azioni di risparmio, si trasferiscono con la semplice <em>consegna del titolo all'acquirente</em>.</p>
+          <p style="font-size:0.9rem">Lo statuto può prevedere azioni <strong>dematerializzate</strong>, gestite attraverso una società di gestione accentrata. La dematerializzazione è <strong>obbligatoria</strong> per le società con azioni quotate in mercati regolamentati.</p>
+        </div>
+      </div>
+
+      <h3>I limiti alla circolazione delle azioni</h3>
+
+      <p>La libera trasferibilità delle azioni può essere <strong>limitata</strong> dallo statuto o dai soci con delibera assunta a maggioranza dell'assemblea straordinaria. Le clausole limitative della trasferibilità, se inserite nell'atto costitutivo, hanno <strong>efficacia reale</strong> nel senso che vincolano tutti i soci e possono essere fatte valere anche nei confronti dei terzi acquirenti delle azioni.</p>
+
+      <p>Le principali clausole statutarie di limitazione sono quelle di <strong>prelazione</strong> e <strong>gradimento</strong>:</p>
+
+      <ul class="content-list">
+        <li><strong>Clausole di prelazione</strong> — comportano che il socio che intenda cedere le proprie azioni debba offrirle preventivamente agli altri soci, così preferiti, a parità di condizioni, rispetto a potenziali terzi acquirenti. Si tratta di clausole particolarmente diffuse nelle società di modeste dimensioni, specie a impronta familiare</li>
+        <li><strong>Clausole di gradimento</strong> — si condiziona l'efficacia del trasferimento delle azioni al gradimento di un organo sociale, normalmente l'organo amministrativo. Sono efficaci a condizione che sia previsto l'obbligo della società di acquistare le azioni, qualora il gradimento alla cessione sia rifiutato o comunque sia riconosciuta al socio cedente la facoltà di recedere dalla società</li>
+      </ul>
+
+      <p>Lo statuto può prevedere anche il <strong>divieto di trasferimento</strong>, che però non può avere durata superiore a cinque anni.</p>
+    </section>
+
+    <!-- ACQUISTO AZIONI PROPRIE -->
+    <section class="section" id="acquisto-proprie">
+      <div class="section-number">1.5</div>
+      <h2>L'Acquisto di Azioni Proprie</h2>
+
+      <p class="lead">A certe condizioni la legge ammette che le azioni possano essere acquistate dalla stessa società: si parla in tale circostanza di <strong>acquisto di azioni proprie</strong>.</p>
+
+      <p>L'operazione non è tuttavia priva di rischi. Dall'acquisto di azioni proprie, infatti, possono derivare danni per:</p>
+
+      <ul class="content-list">
+        <li>Il <strong>capitale sociale</strong>, se alla società fosse consentito utilizzarlo per acquistare azioni proprie</li>
+        <li>I <strong>creditori della società</strong>, comunque pregiudicati dall'utilizzo del patrimonio sociale in sede di acquisto in proprio delle azioni</li>
+        <li>Il <strong>funzionamento degli organi sociali</strong>, se con l'acquisto di azioni proprie fosse consentito al gruppo di comando della società di aumentare i voti su cui contare in assemblea</li>
+      </ul>
+
+      <h3>Le regole civilistiche</h3>
+
+      <p>Per limitare questi rischi il Codice civile impone (art. 2357 c.c.) che l'acquisto di azioni proprie sia eseguito <strong>non intaccando il capitale sociale</strong>: vanno utilizzati quindi gli utili realizzati o una parte delle riserve. L'acquisto di azioni proprie comporta quindi una riduzione del patrimonio sociale, senza contestuale riduzione del capitale nominale.</p>
+
+      <p>La legge prevede inoltre che:</p>
+      <ul class="content-list">
+        <li>Sia consentito solo <em>nei limiti degli utili distribuibili e delle riserve disponibili</em> risultanti dall'ultimo bilancio regolarmente approvato</li>
+        <li>Possa avere a oggetto <em>solo azioni interamente liberate</em>, per le quali cioè sono stati eseguiti interamente i corrispondenti conferimenti</li>
+        <li>L'acquisto in proprio <em>sia autorizzato dall'assemblea</em>, che deve stabilire le modalità</li>
+        <li>Il <em>diritto di voto</em> corrispondente alle azioni acquistate sia comunque <strong>sospeso</strong></li>
+      </ul>
+
+      <p>È invece vietata la <strong>sottoscrizione di proprie azioni</strong> da parte della società: si è inteso così evitare che si realizzi un aumento fittizio del capitale senza il corrispondente aumento del patrimonio sociale.</p>
+    </section>
+
+    <!-- GRUPPI SOCIETARI -->
+    <section class="section" id="gruppi">
+      <div class="section-number">3</div>
+      <h2>I Gruppi Societari</h2>
+
+      <p class="lead">Si ha un <strong>gruppo societario</strong> quando più società sono sottoposte a un'unitaria attività di direzione e coordinamento da parte di una medesima società, detta <em>società madre</em> o <em>società capogruppo</em> o <strong>holding</strong>.</p>
+
+      <p>Non è sufficiente che intercorra un rapporto di controllo tra una società e un'altra; è invece necessario che più società siano sotto l'<strong>influenza dominante di una società capogruppo</strong> (la holding), che direttamente o indirettamente le controlli e la diriga nel perseguire uno scopo unitario e comune all'intero gruppo.</p>
+
+      <h3>Le ragioni della costituzione del gruppo</h3>
+
+      <p>Sono diverse le ragioni che giustificano la scelta di costituire un gruppo societario. Oltre a taluni possibili vantaggi di natura <strong>fiscale</strong>, la costituzione di un gruppo societario può favorire:</p>
+
+      <ul class="content-list">
+        <li>L'<strong>ampliamento e la diversificazione del business</strong> — con la costituzione di una holding, un imprenditore può estendere le attività anche in settori industriali o commerciali diversi da quello della società madre, a volte complementari o vicini</li>
+        <li>Una maggior <strong>tutela del patrimonio aziendale</strong> — esercitando le diverse attività mediante società giuridicamente distinte, si pone il patrimonio al riparo dal rischio di aggressioni di eventuali creditori</li>
+        <li>Il <strong>rafforzamento della capacità di controllo</strong> — con la creazione di un gruppo, l'azionista di controllo della holding può giungere a controllare un numero elevato di società</li>
+        <li>Una più efficace <strong>gestione del passaggio generazionale</strong> — la costituzione di un gruppo consente di articolare l'impresa di famiglia in differenti società, ciascuna deputata a svolgere un'attività di impresa</li>
+      </ul>
+
+      <h3>Le tipologie organizzative</h3>
+
+      <div class="two-col">
+        <div class="col-card">
+          <h4>Struttura a Catena (Piramidale)</h4>
+          <p style="font-size:0.9rem">La capogruppo controlla una società, a sua volta controllante di altra società e così via. Il controllo della capogruppo è diretto sulla società controllata, è invece indiretto sulle altre società del gruppo.</p>
+        </div>
+        <div class="col-card">
+          <h4>Struttura a Stella</h4>
+          <p style="font-size:0.9rem">La capogruppo controlla direttamente tutte le società del gruppo.</p>
+        </div>
+      </div>
+
+      <h3>La holding: pura e operativa</h3>
+
+      <div class="two-col">
+        <div class="col-card">
+          <h4>Holding Pura</h4>
+          <p style="font-size:0.9rem">Si limita a esercitare il coordinamento tecnico-finanziario delle società controllate, senza svolgere alcuna attività di produzione o di scambio di beni e/o servizi.</p>
+        </div>
+        <div class="col-card">
+          <h4>Holding Operativa (o Mista)</h4>
+          <p style="font-size:0.9rem">Oltre all'attività di gestione finanziaria, conduce attività industriali o commerciali.</p>
+        </div>
+      </div>
+
+      <h3>La disciplina del gruppo</h3>
+
+      <p>Le società che compongono il gruppo conservano <strong>autonomia giuridica</strong>. La società madre e le società del gruppo rispondono, quindi, ciascuna esclusivamente delle proprie obbligazioni e non sono responsabili reciprocamente in caso di insolvenza.</p>
+
+      <p>Tuttavia, la società holding che esercita l'attività di direzione e coordinamento nell'interesse proprio o altrui in violazione dei principi di corretta gestione societaria e imprenditoriale delle società del gruppo, è direttamente responsabile nei confronti dei soci e dei creditori delle società del gruppo.</p>
+
+      <h3>Trasparenza e pubblicità del gruppo</h3>
+
+      <p>Il Codice civile detta alcune regole a garanzia della <strong>trasparenza e pubblicità del gruppo</strong>:</p>
+
+      <ul class="content-list">
+        <li>La società holding deve <em>rappresentare nel suo bilancio la situazione economica e patrimoniale di tutte le società controllate</em>, quindi dell'intero gruppo</li>
+        <li>La società controllata deve <em>rendere pubblico il rapporto di controllo</em> negli atti, nelle comunicazioni e mediante iscrizione in apposita sezione del Registro delle imprese (art. 2497-bis c.c.)</li>
+        <li>Le decisioni delle società soggette ad attività di direzione e coordinamento, quando da questa influenzate, debbono essere <em>analiticamente motivate</em> e contenere puntuale indicazione delle ragioni e degli interessi la cui valutazione ha inciso sulla decisione (art. 2497-ter c.c.)</li>
+      </ul>
+    </section>
+
+    <!-- OBBLIGAZIONI -->
+    <section class="section" id="obbligazioni">
+      <div class="section-number gold">4</div>
+      <h2>Le Obbligazioni</h2>
+
+      <p class="lead">Per finanziarsi la società per azioni può emettere <strong>obbligazioni</strong> in favore di chi le dà in prestito somme di denaro. L'obbligazione incorpora il <em>diritto dell'obbligazionista alla restituzione del capitale</em> dato in prestito, nonché il diritto a ottenere l'<em>interesse pattuito</em>.</p>
+
+      <h3>Azioni vs. Obbligazioni: le differenze</h3>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Aspetto</th>
+            <th>Azioni</th>
+            <th>Obbligazioni</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Causa sottostante</strong></td>
+            <td>Contratto di società</td>
+            <td>Operazione di mutuo (finanziamento)</td>
+          </tr>
+          <tr>
+            <td><strong>Posizione del titolare</strong></td>
+            <td>Quota di capitale sociale → qualità di <em>socio</em></td>
+            <td>Diritto di credito → qualità di <em>creditore</em></td>
+          </tr>
+          <tr>
+            <td><strong>Rimborso</strong></td>
+            <td>Solo in sede di liquidazione, se residua attivo</td>
+            <td>Rimborso del valore nominale alla scadenza concordata</td>
+          </tr>
+          <tr>
+            <td><strong>Remunerazione</strong></td>
+            <td>Eventuale dividendo (legato all'andamento della società)</td>
+            <td>Interessi fissi prestabiliti</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Particolari tipologie di obbligazioni</h3>
+
+      <ul class="content-list">
+        <li><strong>Obbligazioni subordinate</strong> — sia il rimborso del capitale che il riconoscimento degli interessi sono legati all'andamento dell'attività sociale; gli obbligazionisti subordinati sopportano il rischio di impresa</li>
+        <li><strong>Obbligazioni indicizzate</strong> — è previsto un meccanismo di rivalutazione automatica del loro valore, così da neutralizzare gli effetti dell'inflazione</li>
+        <li><strong>Obbligazioni convertibili in azioni</strong> — attribuiscono la facoltà di chiedere la conversione dell'obbligazione in azioni. L'emissione va deliberata in assemblea straordinaria</li>
+      </ul>
+
+      <h3>Il procedimento di emissione e i limiti</h3>
+
+      <p>Ai sensi dell'art. 2410, co. 1, c.c., salvo che lo statuto non disponga diversamente, l'emissione di obbligazioni è <strong>deliberata dagli amministratori</strong>.</p>
+
+      <p>Il Codice civile prevede un <strong>limite generale all'emissione di obbligazioni</strong>, stabilendo che la società può emetterle per somma complessivamente non eccedente <em>il doppio del capitale sociale, della riserva legale e delle riserve disponibili</em> risultanti dall'ultimo bilancio approvato.</p>
+
+      <h3>L'organizzazione degli obbligazionisti</h3>
+
+      <p>Il Codice civile prevede che gli obbligazionisti abbiano una loro <strong>organizzazione</strong>, così potendo tutelare i loro interessi. Essa si articola in due organi:</p>
+
+      <div class="two-col">
+        <div class="col-card">
+          <h4>Assemblea degli Obbligazionisti</h4>
+          <p style="font-size:0.9rem">Delibera sulla nomina e revoca del rappresentante comune, sulle modifiche relative alle condizioni del prestito, sulla costituzione di un fondo per le spese necessarie alla tutela degli interessi comuni e su altri oggetti di loro comune interesse (art. 2415 c.c.).</p>
+        </div>
+        <div class="col-card">
+          <h4>Il Rappresentante Comune</h4>
+          <p style="font-size:0.9rem">Nominato dall'assemblea degli obbligazionisti, assicura l'esecuzione delle loro deliberazioni, tutela gli interessi comuni nei rapporti con la società e assiste alle operazioni di sorteggio delle obbligazioni. Ha il diritto di assistere all'assemblea dei soci.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORGANI -->
+    <section class="section" id="organi">
+      <div class="section-number gold">T3</div>
+      <h2>Tema 3 — Gli Organi della Società per Azioni</h2>
+
+      <p class="lead">La legge regola in modo minuzioso l'organizzazione della società per azioni, articolandola su più <strong>organi</strong>, ciascuno chiamato a esercitare precise funzioni.</p>
+
+      <h3>Il modello tradizionale</h3>
+
+      <p>Il Codice civile assegna:</p>
+
+      <ul class="content-list">
+        <li>All'<strong>assemblea dei soci</strong> la funzione di deliberare, con metodo collegiale e secondo il principio maggioritario, sull'organizzazione interna e sulle questioni più importanti che riguardano la vita della società (ad esempio la nomina degli amministratori, l'approvazione del bilancio, la modifica dell'oggetto sociale o della sede della società)</li>
+        <li>Al <strong>consiglio di amministrazione</strong>, ovvero all'<strong>amministratore unico</strong>, le funzioni esecutive e di gestione, ossia il compito — da espletare nell'interesse comune dei soci — di attuare le delibere assembleari e in concreto di gestire la società</li>
+        <li>Al <strong>collegio sindacale</strong> la funzione di controllo sul corretto comportamento degli amministratori e, in senso più ampio, sul rispetto della legge e delle regole statutarie nella vita della società</li>
+      </ul>
+
+      <p>Quello brevemente descritto è il <strong>modello tradizionale</strong>, e largamente più diffuso, di organizzazione della società per azioni.</p>
+
+      <h3>I sistemi alternativi</h3>
+
+      <p>La riforma del diritto societario del 2003 ha tuttavia consentito l'adozione di due <strong>sistemi alternativi di amministrazione e controllo</strong>:</p>
+
+      <div class="two-col">
+        <div class="col-card">
+          <h4>Sistema Monistico</h4>
+          <p style="font-size:0.9rem">Di provenienza anglosassone, il consiglio di amministrazione nomina al suo interno un comitato per il controllo sulla gestione.</p>
+        </div>
+        <div class="col-card">
+          <h4>Sistema Dualistico</h4>
+          <p style="font-size:0.9rem">Di provenienza tedesca, prevede un consiglio di gestione e un consiglio di sorveglianza, con una diversa distribuzione delle funzioni tra organi.</p>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /content -->
+</main>
+
+<a href="#" class="back-top" title="Torna su">↑</a>
+
+<script>
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('.section[id]');
+  const navLinks = document.querySelectorAll('.sidebar a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.sidebar a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

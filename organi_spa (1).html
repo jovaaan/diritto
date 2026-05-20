@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gli Organi della S.p.A. — Tema 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #131920;
+    --bg3: #1a2332;
+    --card: #16202e;
+    --border: #1e3048;
+    --teal: #2a9d8f;
+    --teal2: #3dbdac;
+    --gold: #e9c46a;
+    --amber: #f4a261;
+    --red: #e76f51;
+    --blue: #457b9d;
+    --blue2: #5fa8d3;
+    --text: #e8edf2;
+    --text2: #8ba3bc;
+    --text3: #5c7a95;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0;
+    width: 240px;
+    height: 100vh;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 100;
+    padding: 24px 0;
+  }
+
+  .sidebar-logo {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .sidebar-logo .uda {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .sidebar-logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .nav-section {
+    padding: 0 12px;
+    margin-bottom: 8px;
+  }
+
+  .nav-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 4px 8px;
+    display: block;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    color: var(--text2);
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .nav-item:hover, .nav-item.active {
+    background: var(--bg3);
+    color: var(--text);
+  }
+
+  .nav-item.active { color: var(--teal2); }
+
+  .nav-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+    color: var(--text2);
+  }
+
+  .nav-item.active .nav-num { background: var(--teal); color: white; }
+
+  /* MAIN */
+  .main {
+    margin-left: 240px;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d1f35 0%, #0a1a2e 50%, #081525 100%);
+    padding: 80px 64px 64px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(42,157,143,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(42,157,143,0.15);
+    color: var(--teal2);
+    border: 1px solid rgba(42,157,143,0.3);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span { color: var(--teal2); }
+
+  .hero p {
+    color: var(--text2);
+    font-size: 15px;
+    max-width: 520px;
+    margin-bottom: 32px;
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .pill:hover { border-color: var(--teal); color: var(--teal2); }
+
+  /* CONTENT */
+  .content {
+    padding: 56px 64px;
+    max-width: 900px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 72px;
+    scroll-margin-top: 32px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+
+  .section-num {
+    width: 48px;
+    height: 48px;
+    background: var(--teal);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .section-num.gold { background: var(--gold); color: #1a1200; }
+  .section-num.amber { background: var(--amber); color: #1a0800; }
+  .section-num.red { background: var(--red); color: #1a0600; }
+  .section-num.blue { background: var(--blue); color: white; }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .section-header .subtitle {
+    color: var(--text3);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* BLOCKS */
+  .block {
+    margin-bottom: 24px;
+  }
+
+  .block-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .block-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+
+  .card p {
+    color: var(--text2);
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .card p + p { margin-top: 10px; }
+
+  .card strong { color: var(--text); font-weight: 600; }
+  .card em { color: var(--teal2); font-style: normal; font-weight: 500; }
+
+  /* SUBSECTION */
+  .sub-h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gold);
+    margin: 28px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sub-h4 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text);
+    margin: 18px 0 8px;
+  }
+
+  /* LISTS */
+  .ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .ul li {
+    position: relative;
+    padding: 6px 0 6px 20px;
+    color: var(--text2);
+    font-size: 14px;
+    border-bottom: 1px solid rgba(30,48,72,0.4);
+  }
+
+  .ul li:last-child { border-bottom: none; }
+
+  .ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-size: 10px;
+    top: 9px;
+  }
+
+  .ul li strong { color: var(--text); font-weight: 600; }
+  .ul li em { color: var(--teal2); font-style: italic; }
+
+  /* SCHEMA BOXES */
+  .schema {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+
+  .schema-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .schema-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .schema-col {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .schema-col .sc-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal2);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .schema-col .sc-item {
+    font-size: 12px;
+    color: var(--text2);
+    padding: 3px 0;
+  }
+
+  /* HIGHLIGHT BOX */
+  .hbox {
+    border-left: 3px solid var(--teal);
+    background: rgba(42,157,143,0.07);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 12px 0;
+  }
+
+  .hbox.gold { border-color: var(--gold); background: rgba(233,196,106,0.07); }
+  .hbox.amber { border-color: var(--amber); background: rgba(244,162,97,0.07); }
+  .hbox.red { border-color: var(--red); background: rgba(231,111,81,0.07); }
+  .hbox.blue { border-color: var(--blue2); background: rgba(95,168,211,0.07); }
+
+  .hbox p { color: var(--text2); font-size: 14px; line-height: 1.7; }
+  .hbox strong { color: var(--text); font-weight: 600; }
+  .hbox em { color: var(--teal2); font-style: italic; }
+  .hbox.gold em { color: var(--gold); }
+
+  /* TABLE */
+  .tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 12px 0;
+  }
+
+  .tbl th {
+    background: var(--bg3);
+    color: var(--teal2);
+    font-weight: 700;
+    padding: 10px 14px;
+    text-align: left;
+    border: 1px solid var(--border);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .tbl td {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    background: var(--card);
+    vertical-align: top;
+  }
+
+  .tbl td strong { color: var(--text); }
+
+  /* RESP BOX */
+  .resp-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin: 12px 0;
+  }
+
+  .resp-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .resp-box .rb-title {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .resp-box .rb-nat {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-top: 4px;
+  }
+
+  .resp-box:nth-child(1) { border-top: 2px solid var(--teal); }
+  .resp-box:nth-child(1) .rb-title { color: var(--teal2); }
+  .resp-box:nth-child(1) .rb-nat { background: rgba(42,157,143,0.2); color: var(--teal2); }
+  .resp-box:nth-child(2) { border-top: 2px solid var(--amber); }
+  .resp-box:nth-child(2) .rb-title { color: var(--amber); }
+  .resp-box:nth-child(2) .rb-nat { background: rgba(244,162,97,0.2); color: var(--amber); }
+  .resp-box:nth-child(3) { border-top: 2px solid var(--red); }
+  .resp-box:nth-child(3) .rb-title { color: var(--red); }
+  .resp-box:nth-child(3) .rb-nat { background: rgba(231,111,81,0.2); color: var(--red); }
+
+  .resp-box p { color: var(--text2); font-size: 12px; }
+
+  /* DIVIDER */
+  hr.div {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+  }
+
+  /* TAG BADGE */
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+
+  .badge.teal { background: rgba(42,157,143,0.2); color: var(--teal2); }
+  .badge.gold { background: rgba(233,196,106,0.2); color: var(--gold); }
+  .badge.red { background: rgba(231,111,81,0.2); color: var(--red); }
+
+  /* ART.CC */
+  .art {
+    font-size: 11px;
+    color: var(--text3);
+    font-style: italic;
+  }
+
+  /* FOCUS BOX */
+  .focus-box {
+    background: linear-gradient(135deg, rgba(231,111,81,0.08), rgba(244,162,97,0.05));
+    border: 1px solid rgba(231,111,81,0.25);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+
+  .focus-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .focus-box p { color: var(--text2); font-size: 14px; line-height: 1.75; }
+  .focus-box strong { color: var(--text); }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .hero { padding: 40px 24px 36px; }
+    .hero h1 { font-size: 32px; }
+    .content { padding: 32px 24px; }
+    .schema-grid { grid-template-columns: 1fr; }
+    .resp-grid { grid-template-columns: 1fr; }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <span class="uda">UDA 10 — Tema 3</span>
+    <h1>Organi della S.p.A.</h1>
+  </div>
+
+  <div class="nav-section">
+    <span class="nav-label">Struttura</span>
+    <a href="#s0" class="nav-item">
+      <span class="nav-num">0</span>
+      Quadro generale
+    </a>
+    <a href="#s2" class="nav-item">
+      <span class="nav-num">2</span>
+      L'assemblea
+    </a>
+    <a href="#s3" class="nav-item">
+      <span class="nav-num">3</span>
+      Gli amministratori
+    </a>
+    <a href="#s4" class="nav-item">
+      <span class="nav-num">4</span>
+      Collegio sindacale
+    </a>
+    <a href="#s5" class="nav-item">
+      <span class="nav-num">5</span>
+      Controlli esterni
+    </a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">Diritto Commerciale · UDA 10</div>
+    <h1>Gli organi della<br><span>Società per Azioni</span></h1>
+    <p>Struttura, funzioni e responsabilità degli organi della S.p.A. nei tre modelli di governance: tradizionale, monistico e dualistico.</p>
+    <div class="hero-pills">
+      <a href="#s0" class="pill">Quadro generale</a>
+      <a href="#s2" class="pill">Assemblea</a>
+      <a href="#s3" class="pill">Amministratori</a>
+      <a href="#s4" class="pill">Collegio sindacale</a>
+      <a href="#s5" class="pill">Controlli esterni</a>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ======================== SEZIONE 1: QUADRO GENERALE ======================== -->
+    <section class="section" id="s0">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <div>
+          <h2>L'organizzazione della S.p.A.: il quadro generale</h2>
+          <div class="subtitle">Il modello tradizionale di organizzazione</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p>La legge regola l'organizzazione della S.p.A. articolandola su più <strong>organi</strong>, ciascuno con precise funzioni. Il Codice civile assegna:</p>
+      </div>
+
+      <ul class="ul">
+        <li><strong>Assemblea dei soci</strong> — delibera con metodo collegiale e principio maggioritario sulle questioni più importanti (nomina/revoca degli amministratori, approvazione del bilancio, modifica dell'oggetto sociale o della sede).</li>
+        <li><strong>Consiglio di amministrazione / Amministratore unico</strong> — funzioni esecutive e di gestione; attua le delibere assembleari nell'<em>interesse comune dei soci</em>.</li>
+        <li><strong>Collegio sindacale</strong> — controlla il corretto comportamento degli amministratori e il rispetto della legge e delle regole statutarie.</li>
+      </ul>
+
+      <p style="color:var(--text3);font-size:12px;margin-top:8px;">Questo è il <strong style="color:var(--text)">modello tradizionale</strong>, il più diffuso.</p>
+
+      <div class="sub-h3">Sistemi alternativi di amministrazione e controllo</div>
+      <p style="color:var(--text2);font-size:14px;margin-bottom:14px;">La riforma del diritto societario (D.Lgs. 17 gennaio 2003, n. 6) ha introdotto due sistemi alternativi, ferma restando la funzione deliberativa dell'assemblea:</p>
+
+      <div class="schema">
+        <div class="schema-title">Forme di governo della S.p.A.</div>
+        <div class="schema-grid">
+          <div class="schema-col">
+            <div class="sc-title">Tradizionale</div>
+            <div class="sc-item">Assemblea dei soci</div>
+            <div class="sc-item">Consiglio di amministrazione</div>
+            <div class="sc-item">Collegio sindacale</div>
+          </div>
+          <div class="schema-col">
+            <div class="sc-title">Monistico</div>
+            <div class="sc-item">Assemblea dei soci</div>
+            <div class="sc-item">Consiglio di amministrazione</div>
+            <div class="sc-item">Comitato di controllo</div>
+          </div>
+          <div class="schema-col">
+            <div class="sc-title">Dualistico</div>
+            <div class="sc-item">Assemblea dei soci</div>
+            <div class="sc-item">Consiglio di gestione</div>
+            <div class="sc-item">Consiglio di sorveglianza</div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="ul">
+        <li><strong>Monistico</strong> <span class="art">(artt. 2409-sexiesdecies–noviesdecies c.c.)</span> — di provenienza anglosassone: gestione e controllo affidate a un unico organo, il <em>consiglio di amministrazione</em> (nominato dall'assemblea), al cui interno è nominato il <em>comitato di controllo sulla gestione</em>, composto da componenti con requisiti di indipendenza e professionalità.</li>
+        <li><strong>Dualistico</strong> <span class="art">(artt. 2409-octies–quinquiesdecies c.c.)</span> — di derivazione tedesca: compiti di gestione al <em>consiglio di gestione</em> (nominato dal consiglio di sorveglianza) e compiti di controllo al <em>consiglio di sorveglianza</em> (nominato dall'assemblea dei soci).</li>
+      </ul>
+
+      <div class="sub-h3">Il controllo contabile</div>
+      <p style="color:var(--text2);font-size:14px;margin-bottom:14px;">In tutti e tre i modelli, il <strong style="color:var(--text)">controllo contabile</strong> è assegnato a un organo esterno alla società. Occorre distinguere:</p>
+      <ul class="ul">
+        <li><strong>Controllo sulla corretta gestione</strong> — spetta al collegio sindacale (modello tradizionale); verifica che l'organo di amministrazione si attenga alle delibere assembleari e alle regole legali e statutarie.</li>
+        <li><strong>Controllo sulla regolare tenuta della contabilità</strong> — verifica la corrispondenza tra quanto riportato in contabilità e quanto accade nella gestione sociale (<em>revisione legale dei conti</em>).</li>
+      </ul>
+    </section>
+
+    <!-- ======================== SEZIONE 2: ASSEMBLEA ======================== -->
+    <section class="section" id="s2">
+      <div class="section-header">
+        <div class="section-num gold">2</div>
+        <div>
+          <h2>L'assemblea</h2>
+          <div class="subtitle">Organo deliberativo della S.p.A.</div>
+        </div>
+      </div>
+
+      <div class="hbox gold">
+        <p>L'assemblea è l'<strong>organo deliberativo</strong> della S.p.A.: esprime la volontà dei "padroni" della società. Ha il potere di nominare/revocare gli amministratori, con i quali instaura un rapporto di tipo fiduciario.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Composizione</div>
+        <div class="card">
+          <p>L'assemblea è <strong>composta dagli azionisti</strong> che vi partecipano con <em>diritti differenti</em>. Gli azionisti ordinari hanno diritto pieno di partecipazione e voto; i titolari di azioni di risparmio non hanno diritto di voto; gli azionisti privilegiati possono votare solo nelle assemblee straordinarie, non in quelle ordinarie.</p>
+        </div>
+      </div>
+
+      <div class="sub-h3">2.1 Assemblea ordinaria e straordinaria</div>
+
+      <div class="card">
+        <p>L'assemblea delibera in <em>sede ordinaria</em> per alcune questioni e in <em>sede straordinaria</em> per quelle di maggiore importanza. La composizione dell'organo non cambia; mutano le soglie di partecipazione (<strong>quorum costitutivo</strong>) e per le decisioni (<strong>quorum deliberativo</strong>).</p>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Compiti dell'assemblea ordinaria <span class="art">(art. 2364 c.c.)</span></div>
+        <ul class="ul">
+          <li>Approva il <strong>bilancio</strong></li>
+          <li>Nomina e revoca gli <strong>amministratori</strong></li>
+          <li>Nomina i <strong>sindaci</strong>, il presidente del collegio sindacale e, se previsto, il soggetto incaricato della revisione legale dei conti</li>
+          <li>Determina il <strong>compenso</strong> degli amministratori e dei sindaci, se non stabilito dallo statuto</li>
+          <li>Delibera sulla <strong>responsabilità degli amministratori e dei sindaci</strong></li>
+          <li>Delibera sugli altri oggetti attribuiti dalla legge alla sua competenza e sulle autorizzazioni eventualmente richieste dallo statuto per atti degli amministratori</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Compiti dell'assemblea straordinaria <span class="art">(art. 2365 c.c.)</span></div>
+        <ul class="ul">
+          <li>Modifiche dello <strong>statuto</strong></li>
+          <li>Nomina, sostituzione e <strong>poteri dei liquidatori</strong></li>
+          <li>Ogni altra materia espressamente attribuitale dalla legge</li>
+        </ul>
+      </div>
+
+      <div class="sub-h3">Convocazione dell'assemblea</div>
+
+      <div class="hbox">
+        <p>La <strong>convocazione</strong> è condizione necessaria per la regolare costituzione dell'assemblea; la sua mancanza determina la <strong>nullità</strong> delle deliberazioni, salvo il caso di <em>assemblea totalitaria</em>.</p>
+      </div>
+
+      <ul class="ul">
+        <li><strong>Convocazione facoltativa</strong> — l'assemblea è convocata a discrezione dall'organo amministrativo quando lo reputi opportuno.</li>
+        <li><strong>Convocazione obbligatoria</strong> — gli amministratori devono convocarla: <em>almeno una volta l'anno</em> (entro 120 giorni dalla chiusura dell'esercizio; fino a 180 giorni per società con bilancio consolidato o per particolari esigenze).</li>
+      </ul>
+
+      <div class="sub-h4">Casi di convocazione obbligatoria</div>
+      <ul class="ul">
+        <li>Quando un numero di soci che rappresenti quote di capitale sociale stabilite dalla legge o dallo statuto ne faccia domanda indicando gli argomenti (<em>convocazione su richiesta dei soci</em>, art. 2367, co. 1, c.c.)</li>
+        <li>Venuta meno la maggioranza degli amministratori nel corso dell'esercizio: sostituzione degli amministratori mancanti (art. 2386, co. 2, c.c.)</li>
+        <li>Per integrare il collegio sindacale, quando non sia possibile neanche con i sindaci supplenti (art. 2401, co. 3, c.c.)</li>
+        <li>Causa di <strong>scioglimento</strong> della società (art. 2487 c.c.)</li>
+        <li>Diminuzione per oltre un terzo del capitale sociale a seguito di perdite (art. 2446 c.c.)</li>
+      </ul>
+
+      <div class="sub-h4">Chi può convocare (oltre agli amministratori)</div>
+      <ul class="ul">
+        <li><strong>Collegio sindacale</strong> — quando ravvisi fatti censurabili di rilevante gravità e vi sia urgente necessità; è tenuto alla convocazione quando gli amministratori non lo abbiano fatto ricorrendo circostanze che la rendono obbligatoria (art. 2406 c.c.) o quando siano venuti a mancare tutti gli amministratori (art. 2386 c.c.).</li>
+        <li><strong>Tribunale</strong> — quando una minoranza qualificata di soci denunci gravi irregolarità compiute da amministratori e sindaci (art. 2409 c.c.).</li>
+      </ul>
+
+      <div class="sub-h4">Modalità di convocazione</div>
+      <div class="card">
+        <p>L'assemblea deve essere convocata rispettando alcune <strong>formalità</strong>: avviso con indicazione del giorno, dell'ora, del luogo e dell'<em>ordine del giorno</em>. Per le società che fanno ricorso al mercato del capitale di rischio: avviso pubblicato almeno 15 giorni prima sulla Gazzetta Ufficiale o in un quotidiano indicato dallo statuto. Per le altre: avviso comunicato agli azionisti almeno 8 giorni prima, con mezzi che diano prova dell'avvenuto ricevimento.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Assemblea totalitaria</div>
+        <div class="hbox amber">
+          <p>Se mancano le formalità di convocazione, l'assemblea è comunque valida se è <strong>totalitaria</strong>, ossia: è rappresentato l'intero capitale sociale <em>e</em> partecipa la maggioranza dei componenti degli organi amministrativi e di controllo. Ciascun partecipante può tuttavia opporsi alla discussione di questioni sulle quali non si ritenga adeguatamente informato.</p>
+        </div>
+      </div>
+
+      <div class="sub-h3">Intervento in assemblea e rappresentanza</div>
+      <ul class="ul">
+        <li>Possono intervenire coloro ai quali spetta il diritto di voto. Lo statuto può ammettere l'intervento mediante <em>mezzi di telecomunicazione</em> o voto per <em>corrispondenza</em>.</li>
+        <li>I titolari del diritto di voto possono farsi <strong>rappresentare</strong> nei limiti numerici stabiliti dalla legge. La rappresentanza deve essere conferita <em>per iscritto</em>; non può essere rilasciata con il nome del rappresentante in bianco ed è sempre revocabile.</li>
+        <li>Nelle società che fanno ricorso al mercato del capitale di rischio la rappresentanza può essere conferita solo per singole assemblee.</li>
+      </ul>
+
+      <div class="sub-h3">2.2 Quorum costitutivo e deliberativo</div>
+
+      <div class="hbox">
+        <p><strong>Quorum costitutivo</strong> — parte di capitale sociale che deve essere rappresentata perché l'assemblea possa iniziare i lavori.<br>
+        <strong>Quorum deliberativo</strong> — parte di capitale sociale che deve esprimersi a favore di una determinata deliberazione perché si possa considerarla approvata.</p>
+      </div>
+
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Assemblea</th>
+            <th>Convocazione</th>
+            <th>Quorum costitutivo</th>
+            <th>Quorum deliberativo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ordinaria</strong></td>
+            <td>1ª</td>
+            <td>Metà del capitale sociale (escluse azioni senza voto)</td>
+            <td>Maggioranza assoluta (più della metà del capitale)</td>
+          </tr>
+          <tr>
+            <td><strong>Ordinaria</strong></td>
+            <td>2ª</td>
+            <td>Nessuno (può iniziare a prescindere)</td>
+            <td>Maggioranza delle quote in concreto intervenute</td>
+          </tr>
+          <tr>
+            <td><strong>Straordinaria</strong></td>
+            <td>1ª</td>
+            <td>Non espressamente richiesto (ricavato dal q. deliberativo)</td>
+            <td>Voto favorevole di più della metà del capitale (art. 2368, co. 2)</td>
+          </tr>
+          <tr>
+            <td><strong>Straordinaria</strong></td>
+            <td>2ª</td>
+            <td>Almeno 1/3 del capitale sociale</td>
+            <td>Voto favorevole di almeno i 2/3 del capitale rappresentato</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="hbox amber">
+        <p>Quorum più alti sono richiesti per: cambio dell'oggetto sociale, scioglimento anticipato, trasferimento all'estero della sede, emissione di azioni privilegiate.</p>
+      </div>
+
+      <div class="sub-h4">Svolgimento</div>
+      <div class="card">
+        <p>La <strong>presidenza dell'assemblea</strong> spetta alla persona indicata nello statuto o, in mancanza, a quella eletta con il voto della maggioranza dei presenti. Il presidente e il segretario (o in mancanza un notaio) sottoscrivono il verbale dal quale devono risultare le deliberazioni.</p>
+      </div>
+
+      <div class="sub-h3">2.3 Efficacia e invalidità delle deliberazioni assembleari</div>
+
+      <div class="hbox">
+        <p>Le deliberazioni dell'assemblea vincolano tutti i soci, compresi quelli non intervenuti o dissenzienti <span class="art">(art. 2377 c.c.)</span> — <strong>efficacia vincolante</strong> estesa anche a chi non ha partecipato o non ha votato a favore, a condizione che non siano state adottate in violazione della legge o dell'atto costitutivo.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Cause di nullità <span class="art">(art. 2379 c.c.)</span></div>
+        <ul class="ul">
+          <li>Deliberazioni adottate da assemblea costituita <strong>senza formale convocazione</strong> (eccettuata l'assemblea totalitaria)</li>
+          <li>Non è stato <strong>redatto il verbale</strong></li>
+          <li>Hanno un <strong>oggetto impossibile o illecito</strong></li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Cause di annullabilità</div>
+        <div class="card">
+          <p>Le deliberazioni sono <strong>annullabili</strong> quando non sono prese in conformità alla legge o allo statuto; sono vizi meno gravi che non rientrano tra le cause tassative di nullità (es. delibera su argomenti non inclusi nell'ordine del giorno o approvata con quorum inferiore a quello richiesto dalla legge).</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Il conflitto di interesse</div>
+        <div class="hbox red">
+          <p>Causa particolare di annullabilità: un socio in <strong>conflitto di interesse</strong> con la società ha partecipato con il proprio voto all'approvazione della deliberazione. Per l'annullabilità occorre che:</p>
+        </div>
+        <ul class="ul">
+          <li>Sia superata la <em>prova di resistenza</em>: senza il voto del socio in conflitto non sarebbe stata raggiunta la maggioranza necessaria per l'approvazione della delibera.</li>
+          <li>L'approvazione della delibera arrechi un <strong>danno</strong>, anche solo potenziale, alla società <span class="art">(art. 2373 c.c.)</span>.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Diverso regime: nullità vs. annullabilità</div>
+        <table class="tbl">
+          <thead>
+            <tr><th>Aspetto</th><th>Nullità</th><th>Annullabilità</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Chi può farla valere</td>
+              <td>Chiunque vi abbia interesse; la nullità può essere rilevata d'ufficio dal giudice</td>
+              <td>Soli soci assenti, dissenzienti o astenuti (con almeno 1‰ del capitale nelle quotate; 5% nelle altre); anche amministratori e collegio sindacale</td>
+            </tr>
+            <tr>
+              <td>Termini</td>
+              <td>3 anni dall'iscrizione nel Registro delle imprese (imprescrittibile per oggetto illecito/impossibile)</td>
+              <td>90 giorni dalla deliberazione</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block">
+        <div class="block-title">La sanatoria</div>
+        <div class="card">
+          <p>La delibera annullabile — come quella nulla — può essere sostituita da altra presa in conformità alla legge e allo statuto <span class="art">(art. 2377, co. 8, c.c., richiamato dall'art. 2379 c.c.)</span>. L'invalidità <em>per mancanza del verbale</em> può essere sanata mediante verbalizzazione eseguita prima dell'assemblea successiva (con effetto dalla data in cui è stata presa la delibera, salvi i diritti dei terzi in buona fede).</p>
+        </div>
+      </div>
+
+      <div class="focus-box">
+        <span class="focus-label">Focus — Abuso di potere della maggioranza</span>
+        <p>La legge non prevede espressamente l'annullabilità per abuso di potere, ma la Cassazione ritiene che le delibere siano annullabili quando: la delibera non trova alcuna giustificazione nell'interesse della società e il voto è espresso dai soci di maggioranza per perseguire un interesse personale contrario a quello sociale; <em>oppure</em> la delibera è approvata per provocare in modo intenzionale e fraudolento la lesione dei diritti di partecipazione e degli altri diritti patrimoniali spettanti ai soci di minoranza (Cass. sez. I, 12 dicembre 2005, n. 27387). L'abuso di potere costituisce un limite al principio maggioritario: è vietato abusare dei propri diritti e fare di essi un esercizio <strong>emulativo</strong>.</p>
+      </div>
+    </section>
+
+    <!-- ======================== SEZIONE 3: AMMINISTRATORI ======================== -->
+    <section class="section" id="s3">
+      <div class="section-header">
+        <div class="section-num amber">3</div>
+        <div>
+          <h2>Gli amministratori</h2>
+          <div class="subtitle">Nomina, revoca, cessazione, cooptazione</div>
+        </div>
+      </div>
+
+      <div class="hbox amber">
+        <p>Nella S.p.A. la gestione dell'impresa spetta <em>esclusivamente</em> agli <strong>amministratori</strong>, chiamati a porre in essere le operazioni necessarie per l'attuazione dell'oggetto sociale, eseguendo le delibere dell'assemblea e ponendo in essere gli atti di gestione.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Nomina, revoca e cessazione</div>
+        <ul class="ul">
+          <li><strong>Nomina</strong> — dall'assemblea ordinaria, anche tra soggetti diversi dai soci, eccetto i primi nominati nell'atto costitutivo <span class="art">(art. 2383 c.c.)</span>. Durata massima: <em>tre anni</em>; sono tuttavia rieleggibili, salvo diversa disposizione statutaria.</li>
+          <li><strong>Revoca</strong> — dall'assemblea in qualsiasi tempo, salvo il diritto al risarcimento del danno se la revoca interviene senza giusta causa.</li>
+          <li><strong>Cessazione per rinunzia</strong> — dimissioni scritte al CdA e al collegio sindacale; effetto immediato se resta in carica la maggioranza, altrimenti alla ricostituzione della maggioranza <span class="art">(art. 2385 c.c.)</span>.</li>
+          <li><strong>Cessazione per morte</strong></li>
+          <li><strong>Cessazione per sopravvenuta ineleggibilità</strong> — interdizione, inabilitazione, liquidazione giudiziale, condanna che comporti l'interdizione dai pubblici uffici <span class="art">(art. 2382 c.c.)</span>.</li>
+        </ul>
+        <p style="color:var(--text3);font-size:12px;margin-top:8px;">La cessazione deve essere iscritta entro 30 giorni nel Registro delle imprese a cura del collegio sindacale.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Amministratore unico e Consiglio di amministrazione</div>
+        <div class="card">
+          <p>Il compito di amministrare può essere affidato a un <strong>amministratore unico</strong> (a.u.) o a un <strong>consiglio di amministrazione</strong> (CdA), che delibera a maggioranza ed elegge al suo interno un <em>presidente</em> (se non nominato direttamente dall'assemblea). Il presidente convoca il CdA, stabilisce l'ordine del giorno e coordina i lavori.</p>
+          <p>Per la regolare costituzione del CdA è necessaria la presenza della maggioranza degli amministratori in carica (<strong>quorum costitutivo</strong>); le deliberazioni vanno approvate con il voto favorevole della maggioranza dei presenti (<strong>quorum deliberativo</strong>). Non è ammesso il voto per rappresentanza <span class="art">(art. 2388, co. 3, c.c.)</span>.</p>
+          <p>Le deliberazioni del CdA sono <em>annullabili</em> se prese in difformità dalla legge o dallo statuto. L'azione di annullamento può essere proposta: dal <strong>collegio sindacale</strong> e dagli <em>amministratori assenti o dissenzienti</em> entro 90 giorni; dai <strong>soci</strong> se le deliberazioni ledono i loro diritti.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Comitato esecutivo e Amministratore delegato</div>
+        <div class="card">
+          <p>Se l'atto costitutivo o l'assemblea lo consentono, il CdA può delegare proprie attribuzioni a un <strong>comitato esecutivo</strong> (composto da alcuni componenti) o a uno o più <strong>amministratori delegati</strong> <span class="art">(art. 2381, co. 2, c.c.)</span>. Il CdA determina il contenuto, i limiti e le eventuali modalità di esercizio della delega; può impartire direttive agli organi delegati e avocare a sé operazioni rientranti nella delega.</p>
+          <p><strong>Limiti alla delega</strong> — il CdA non può delegare: predisposizione del bilancio, decisione di emettere obbligazioni convertibili, decisione di ridurre il capitale per perdite.</p>
+        </div>
+      </div>
+
+      <div class="sub-h3">3.1 I doveri degli amministratori</div>
+
+      <div class="sub-h4">La riforma del 2003 e la differenziazione dei doveri</div>
+      <div class="card">
+        <p>La riforma del diritto societario (D.Lgs. n. 6 del 2003) ha differenziato la <em>diligenza</em> richiesta a ciascun amministratore e l'ambito dei <em>doveri</em> e delle conseguenti <em>responsabilità</em>. Gli <strong>amministratori esecutivi o delegati</strong>, full time e a capo della struttura, conoscono in modo approfondito i fatti e le criticità gestionali. Gli <strong>amministratori non delegati</strong>, lontani dalla gestione, si limitano a un controllo necessariamente limitato.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Doveri degli amministratori delegati</div>
+        <ul class="ul">
+          <li>Curare che l'assetto organizzativo, amministrativo e contabile sia adeguato alla natura e alle dimensioni dell'impresa.</li>
+          <li>Riferire al CdA e al collegio sindacale sul generale andamento della gestione e sulla sua prevedibile evoluzione, nonché sulle operazioni di maggior rilievo effettuate dalla società e dalle sue controllate.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Doveri di tutti gli amministratori</div>
+        <ul class="ul">
+          <li>Adempiere i doveri imposti dalla legge e dallo statuto con la <em>diligenza</em> richiesta dalla natura dell'incarico e dalle loro specifiche competenze <span class="art">(art. 2392 c.c.)</span>.</li>
+          <li><strong>Impedire</strong> il compimento di fatti pregiudizievoli o eliminarne/attenuarne le conseguenze <span class="art">(art. 2392, co. 2, c.c.)</span>.</li>
+          <li><strong>Agire in modo informato</strong>: ogni amministratore è intitolato al riguardo a chiedere agli organi delegati informazioni relative alla gestione <span class="art">(art. 2381, comma 6, c.c.)</span>.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Conflitto di interesse degli amministratori</div>
+        <div class="card">
+          <p>Il Codice civile <span class="art">(art. 2391 c.c.)</span> distingue:</p>
+        </div>
+        <ul class="ul">
+          <li><strong>Consiglio di amministrazione</strong> — il singolo amministratore deve <em>dare notizia</em> agli altri amministratori e al collegio sindacale di ogni interesse, precisandone natura, termini, origine e portata.</li>
+          <li><strong>Amministratore delegato</strong> — deve altresì <em>astenersi dal compiere l'operazione</em>, investendo della stessa l'organo collegiale.</li>
+          <li><strong>Amministratore unico</strong> — deve darne notizia anche alla prima assemblea utile.</li>
+        </ul>
+        <p style="color:var(--text2);font-size:13px;margin-top:10px;">La delibera adottata in violazione, che possa recare un danno alla società, è annullabile entro <em>novanta giorni dalla data della delibera</em> dagli amministratori, assenti o dissenzienti, e dal collegio sindacale.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Divieto di concorrenza <span class="art">(art. 2390 c.c.)</span></div>
+        <ul class="ul">
+          <li>Non possono esercitare un'<strong>attività concorrente</strong> per conto proprio o di terzi.</li>
+          <li>Non possono essere <strong>amministratori o direttori generali in società concorrenti</strong>, salvo autorizzazione dell'assemblea.</li>
+          <li>Non possono assumere la qualità di <strong>soci illimitatamente responsabili in società concorrenti</strong>.</li>
+        </ul>
+        <p style="color:var(--text2);font-size:13px;margin-top:10px;">La violazione può comportare la <em>revoca dall'ufficio</em> e l'obbligo di risarcimento del danno.</p>
+      </div>
+
+      <div class="sub-h3">3.2 Compiti, poteri e responsabilità degli amministratori</div>
+
+      <div class="block">
+        <div class="block-title">Competenza e compiti principali</div>
+        <div class="card">
+          <p>Gli amministratori hanno <strong>competenza generale</strong> nella gestione della società; decidono su tutti gli argomenti che la legge non riserva espressamente all'assemblea, gestendo la società entro i limiti dell'oggetto sociale.</p>
+        </div>
+        <ul class="ul">
+          <li>Esecuzione delle delibere assembleari</li>
+          <li>Predisposizione del bilancio</li>
+          <li>Convocazione dell'assemblea e impugnazione delle delibere assembleari invalide</li>
+          <li>Tenuta di libri e scritture contabili</li>
+          <li>Attuazione degli adempimenti pubblicitari</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Potere di rappresentanza</div>
+        <div class="hbox">
+          <p>Agli amministratori spetta un <strong>potere di rappresentanza a carattere generale</strong>: nel potere di rappresentanza rientrano tutti gli atti da compiere in nome della società, anche estranei all'oggetto sociale (es. acquisto di un immobile). Lo statuto o la delibera di nomina possono <em>limitare</em> il potere di gestione e di rappresentanza, ma tali limitazioni sono <strong>efficaci solo nei rapporti interni</strong> alla società (non opponibili ai terzi, salvo che si provi che questi abbiano intenzionalmente agito a danno della società).</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Responsabilità civile degli amministratori</div>
+        <div class="resp-grid">
+          <div class="resp-box">
+            <div class="rb-title">Verso la società</div>
+            <div class="rb-nat">natura contrattuale</div>
+            <p style="margin-top:8px;">Responsabilità solidale; la società può chiedere il risarcimento anche per intero a uno solo.</p>
+          </div>
+          <div class="resp-box">
+            <div class="rb-title">Verso i creditori sociali</div>
+            <div class="rb-nat">natura extracontrattuale</div>
+            <p style="margin-top:8px;">Se violano obblighi a tutela dell'integrità del patrimonio sociale. Responsabilità illimitata e solidale.</p>
+          </div>
+          <div class="resp-box">
+            <div class="rb-title">Verso soci e terzi</div>
+            <div class="rb-nat">natura extracontrattuale</div>
+            <p style="margin-top:8px;">Per atti colposi o dolosi che danneggiano direttamente il socio o il terzo (art. 2395 c.c.).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Dissenso ed esonero da responsabilità</div>
+        <ul class="ul">
+          <li>La responsabilità non si estende all'amministratore che abbia fatto annotare senza ritardo il suo <strong>dissenso</strong> nel libro delle adunanze e deliberazioni del consiglio.</li>
+          <li>O che abbia dato immediata notizia per iscritto di tale dissenso al presidente del collegio sindacale.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <div class="block-title">L'azione di responsabilità</div>
+        <div class="card">
+          <p>L'<strong>azione di responsabilità</strong> contro gli amministratori – diretta a tutelare il patrimonio della società – può essere promossa dinanzi al Tribunale entro <em>cinque anni dalla cessazione dall'incarico</em>. Può essere promossa:</p>
+        </div>
+        <ul class="ul">
+          <li>A seguito di delibera dell'<strong>assemblea ordinaria</strong></li>
+          <li>Dal <strong>collegio sindacale</strong> a maggioranza dei due terzi dei suoi membri</li>
+          <li>Dai <strong>soci</strong> che rappresentino almeno 1/5 del capitale sociale (o diversa misura statutaria, comunque non superiore al terzo)</li>
+          <li>Dai soci che rappresentino almeno 1/40 del capitale nelle società che fanno ricorso al mercato del capitale di rischio o quotate in Borsa <span class="art">(art. 2393-bis c.c.)</span></li>
+        </ul>
+        <p style="color:var(--text2);font-size:13px;margin-top:10px;">L'esercizio dell'azione porta automaticamente alla <strong>revoca dall'ufficio</strong> dell'amministratore in carica, se deliberato con il voto favorevole di almeno 1/5 del capitale sociale.</p>
+      </div>
+    </section>
+
+    <!-- ======================== SEZIONE 4: COLLEGIO SINDACALE ======================== -->
+    <section class="section" id="s4">
+      <div class="section-header">
+        <div class="section-num red">4</div>
+        <div>
+          <h2>Il collegio sindacale</h2>
+          <div class="subtitle">Organo di controllo interno — modello tradizionale</div>
+        </div>
+      </div>
+
+      <div class="hbox red">
+        <p>Le funzioni di vigilanza sulla gestione spettano al <strong>collegio sindacale</strong>, organo di controllo interno della S.p.A. nel modello tradizionale.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Composizione</div>
+        <ul class="ul">
+          <li><strong>3 o 5 membri effettivi</strong>, soci o non soci, nominati per la prima volta nell'atto costitutivo e in seguito dall'assemblea.</li>
+          <li><strong>2 sindaci supplenti</strong>, per subentrare in caso di morte, rinunzia o decadenza <span class="art">(art. 2397 c.c.)</span>.</li>
+          <li>L'assemblea designa anche il <strong>presidente</strong> del collegio sindacale <span class="art">(art. 2398 c.c.)</span>.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Requisiti</div>
+        <div class="card">
+          <p>Almeno un membro effettivo e uno supplente devono essere scelti tra i <em>revisori legali iscritti nell'apposito Registro</em>. Gli altri componenti devono essere scelti tra gli iscritti negli albi professionali individuati con decreto del Ministro della giustizia, o tra i professori universitari di ruolo in materie economiche o giuridiche.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Nomina e revoca</div>
+        <div class="card">
+          <p>La nomina deve essere iscritta nel Registro delle imprese entro 30 giorni a cura degli amministratori. I sindaci sono nominati per <em>tre anni</em>. Diversamente dagli amministratori (sempre revocabili), i sindaci possono essere <strong>revocati</strong> dall'assemblea ordinaria solo in presenza di <em>doppia condizione</em>:</p>
+        </div>
+        <ul class="ul">
+          <li><strong>Giusta causa</strong> — grave inadempimento degli obblighi o circostanze obiettive che non consentano la prosecuzione del rapporto.</li>
+          <li><strong>Approvazione da parte del Tribunale</strong> <span class="art">(art. 2400 c.c.)</span>.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Funzionamento</div>
+        <div class="card">
+          <p>Il collegio sindacale <strong>deve riunirsi almeno ogni novanta giorni</strong>; le deliberazioni sono adottate a <em>maggioranza assoluta dei presenti</em>. Il sindaco dissenziente ha diritto di fare iscrivere i motivi del proprio dissenso nel verbale, redatto e trascritto nel <em>libro delle adunanze e deliberazioni del collegio sindacale</em>.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Funzioni e poteri</div>
+        <div class="card">
+          <p>Il collegio sindacale esercita la <strong>funzione di controllo</strong> vigilando sull'osservanza della legge e dello statuto, sul rispetto dei principi di corretta amministrazione e, in particolare, sull'adeguatezza dell'assetto organizzativo, amministrativo e contabile della società, nonché sul suo funzionamento <span class="art">(art. 2403 c.c.)</span>.</p>
+        </div>
+        <ul class="ul">
+          <li>Compiere <em>atti di ispezione e controllo</em>, chiedendo agli amministratori notizie sull'andamento delle operazioni sociali o su determinati affari (anche esercitabile individualmente).</li>
+          <li><em>Scambiare informazioni</em> con il revisore legale, oltre che con i corrispondenti organi delle società controllate.</li>
+          <li><em>Impugnare</em> le delibere assembleari e quelle del CdA che abbiano agito in contrasto con la legge o con la società.</li>
+          <li><em>Convocare l'assemblea</em> se emergono fatti censurabili di rilevante gravità <span class="art">(art. 2406 c.c.)</span>.</li>
+          <li>Se a conoscenza di possibili illeciti, <em>denunciare</em> i fatti all'autorità giudiziaria o all'autorità amministrativa preposta al controllo del settore (es. Banca d'Italia, CONSOB).</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Funzioni di amministrazione attiva</div>
+        <div class="hbox">
+          <p>Quando vengono a mancare l'amministratore unico o tutti gli amministratori, il collegio sindacale deve <strong>convocare d'urgenza l'assemblea</strong> e può compiere, nel frattempo, gli atti di ordinaria amministrazione <span class="art">(art. 2386, co. 5, c.c.)</span>.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Responsabilità dei sindaci</div>
+        <div class="card">
+          <p>I sindaci devono adempiere i loro doveri con la professionalità e la diligenza richieste dalla natura dell'incarico <span class="art">(art. 2407 c.c.)</span>. Due forme di responsabilità civile:</p>
+        </div>
+        <ul class="ul">
+          <li>Rispondono dei danni derivanti dalla violazione dei doveri di verità nelle attestazioni che rilasciano e di segreto sui fatti e sui documenti di cui hanno conoscenza per ragione del loro ufficio; rispondono in modo esclusivo, <em>in solido</em> tra loro.</li>
+          <li>Rispondono dei danni che, cagionati dagli amministratori, non si sarebbero prodotti se i sindaci avessero vigilato in conformità ai doveri; rispondono <em>in solido con gli amministratori</em>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================== SEZIONE 5: CONTROLLI ESTERNI ======================== -->
+    <section class="section" id="s5">
+      <div class="section-header">
+        <div class="section-num blue">5</div>
+        <div>
+          <h2>I controlli esterni</h2>
+          <div class="subtitle">Revisione legale dei conti</div>
+        </div>
+      </div>
+
+      <div class="hbox blue">
+        <p>La legge assegna funzioni di controllo sulla S.p.A. anche a <strong>soggetti esterni</strong> alla stessa. A partire dalla riforma del 2003, le attività del collegio sindacale sono distinte e separate da quelle di <strong>controllo contabile</strong>, obbligatoriamente affidate a un soggetto professionale, di comprovata indipendenza, esterno alla società: il <em>revisore legale dei conti</em> o una <em>società di revisione legale</em> iscritta nell'apposito Registro tenuto dal Ministero dell'economia e delle finanze.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Compiti del revisore legale</div>
+        <ul class="ul">
+          <li>Con cadenza trimestrale, verificare la <strong>regolare tenuta della contabilità</strong> e la corretta indicazione nelle scritture contabili dei fatti di gestione.</li>
+          <li>Verificare i <strong>bilanci di esercizio</strong> e, se redatto, il bilancio consolidato.</li>
+          <li>Verificare la <strong>corrispondenza dei bilanci</strong> alle risultanze delle scritture contabili e degli accertamenti eseguiti.</li>
+        </ul>
+        <div class="hbox">
+          <p>Il revisore è tenuto a depositare apposita <strong>relazione</strong> presso la sede sociale nei 15 giorni che precedono la data fissata per l'assemblea convocata per l'approvazione del bilancio.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+  // Active nav on scroll
+  const sections = document.querySelectorAll('.section');
+  const navItems = document.querySelectorAll('.nav-item');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navItems.forEach(item => {
+          item.classList.remove('active');
+          const href = item.getAttribute('href');
+          if (href && href === '#' + id) {
+            item.classList.add('active');
+            item.querySelector('.nav-num').style.background = 'var(--teal)';
+            item.querySelector('.nav-num').style.color = 'white';
+          } else {
+            const num = item.querySelector('.nav-num');
+            if (num) {
+              num.style.background = '';
+              num.style.color = '';
+            }
+          }
+        });
+      }
+    });
+  }, { threshold: 0.2, rootMargin: '-60px 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
